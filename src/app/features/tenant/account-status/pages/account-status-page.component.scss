@@ -1,0 +1,17 @@
+@use 'app/features/tenant/shared/styles/tenant-page';
+@use 'styles/variables' as *;
+
+.highlight-card {
+  background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+  color: #fff;
+
+  .card__title {
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+.total-amount {
+  font-size: $font-size-3xl;
+  font-weight: 700;
+  margin: 0;
+}

@@ -1,0 +1,7 @@
+export enum ContractStatus {
+  DRAFT = 'DRAFT',
+  ACTIVE = 'ACTIVE',
+  EXPIRED = 'EXPIRED',
+  TERMINATED = 'TERMINATED',
+  PENDING_RENEWAL = 'PENDING_RENEWAL'
+}

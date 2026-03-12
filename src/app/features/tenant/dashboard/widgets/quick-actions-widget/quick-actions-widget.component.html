@@ -1,0 +1,11 @@
+<section class="quick-actions">
+  <h2 class="section-title">Acciones Rápidas</h2>
+  <div class="actions-grid">
+    @for (action of actions; track action.route) {
+      <a [routerLink]="action.route" class="action-card">
+        <span class="action-card__icon" [style.background]="action.background">{{ action.icon }}</span>
+        <span class="action-card__label">{{ action.label }}</span>
+      </a>
+    }
+  </div>
+</section>

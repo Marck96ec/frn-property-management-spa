@@ -1,0 +1,81 @@
+@if (isLoading()) {
+  <div class="loading-state">
+    <span class="loading-state__icon">⏳</span>
+    <p>Cargando servicios básicos...</p>
+  </div>
+} @else {
+  <div class="page">
+    <header class="page-header">
+      <h1 class="page-header__title">⚡ Servicios Básicos</h1>
+      <p class="page-header__subtitle">Consumos y boletas de servicios</p>
+    </header>
+
+    @if (currentUtilities().length > 0) {
+      <div class="cards-grid">
+        @for (u of currentUtilities(); track u.id) {
+          <div class="card utility-card">
+            <div class="utility-card__header">
+              <span class="utility-card__icon">{{ getUtilityIcon(u.utilityType) }}</span>
+              <h3 class="utility-card__type">{{ getUtilityLabel(u.utilityType) }}</h3>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Consumo</span>
+              <span class="info-value">{{ u.consumption }} unidades</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Monto</span>
+              <span class="info-value">{{ formatCurrency(u.amount) }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Vencimiento</span>
+              <span class="info-value">{{ formatDate(u.dueDate) }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Estado</span>
+              <span class="status-badge" [class]="u.isPaid ? 'status-badge--paid' : 'status-badge--pending'">
+                {{ u.isPaid ? 'Pagado' : 'Pendiente' }}
+              </span>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <span class="empty-state__icon">⚡</span>
+        <p>No hay servicios registrados</p>
+      </div>
+    }
+
+    @if (utilityHistory().length > 0) {
+      <div class="card">
+        <h2 class="card__title">Historial de Consumos</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Servicio</th>
+              <th>Período</th>
+              <th>Consumo</th>
+              <th>Monto</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (u of utilityHistory(); track u.id) {
+              <tr>
+                <td>{{ getUtilityIcon(u.utilityType) }} {{ getUtilityLabel(u.utilityType) }}</td>
+                <td>{{ formatDate(u.billingPeriodStart) }} - {{ formatDate(u.billingPeriodEnd) }}</td>
+                <td>{{ u.consumption }}</td>
+                <td>{{ formatCurrency(u.amount) }}</td>
+                <td>
+                  <span class="status-badge" [class]="u.isPaid ? 'status-badge--paid' : 'status-badge--pending'">
+                    {{ u.isPaid ? 'Pagado' : 'Pendiente' }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+}

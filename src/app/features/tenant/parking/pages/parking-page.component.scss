@@ -1,0 +1,52 @@
+@use 'app/features/tenant/shared/styles/tenant-page';
+@use 'styles/variables' as *;
+
+.parking-spot-highlight {
+  text-align: center;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-lg;
+}
+
+.parking-spot-number {
+  display: inline-block;
+  font-size: $font-size-3xl;
+  font-weight: 700;
+  color: $color-primary;
+  background: rgba($color-primary, 0.1);
+  padding: $spacing-md $spacing-xl;
+  border-radius: $border-radius-lg;
+}
+
+.visitor-summary {
+  display: flex;
+  gap: $spacing-xl;
+  justify-content: center;
+  padding: $spacing-lg 0;
+
+  @media (max-width: 480px) {
+    gap: $spacing-lg;
+    flex-wrap: wrap;
+  }
+}
+
+.visitor-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-xs;
+
+  &__value {
+    font-size: $font-size-3xl;
+    font-weight: 700;
+    color: $color-primary;
+
+    @media (max-width: $breakpoint-mobile) {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__label {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+  }
+}

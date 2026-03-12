@@ -1,0 +1,78 @@
+@if (isLoading()) {
+  <div class="loading-state">
+    <span class="loading-state__icon">⏳</span>
+    <p>Cargando contrato...</p>
+  </div>
+} @else {
+  <div class="page">
+    <header class="page-header">
+      <h1 class="page-header__title">📄 Mi Contrato</h1>
+      <p class="page-header__subtitle">Información de tu contrato de arriendo</p>
+    </header>
+
+    @if (currentContract(); as contract) {
+      <div class="card">
+        <h2 class="card__title">Contrato Vigente</h2>
+        <div class="info-row">
+          <span class="info-label">Estado</span>
+          <span class="status-badge" [class]="getStatusClass(contract.status)">
+            {{ getStatusLabel(contract.status) }}
+          </span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Fecha inicio</span>
+          <span class="info-value">{{ formatDate(contract.startDate) }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Fecha término</span>
+          <span class="info-value">{{ formatDate(contract.endDate) }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Renta mensual</span>
+          <span class="info-value">{{ formatCurrency(contract.monthlyRent) }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Garantía</span>
+          <span class="info-value">{{ formatCurrency(contract.securityDeposit) }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Día de pago</span>
+          <span class="info-value">Día {{ contract.paymentDayOfMonth }} de cada mes</span>
+        </div>
+      </div>
+    } @else {
+      <div class="empty-state">
+        <span class="empty-state__icon">📄</span>
+        <p>No se encontró un contrato vigente</p>
+      </div>
+    }
+
+    @if (contractHistory().length > 0) {
+      <div class="card">
+        <h2 class="card__title">Historial de Contratos</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Periodo</th>
+              <th>Renta</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of contractHistory(); track c.id) {
+              <tr>
+                <td>{{ formatDate(c.startDate) }} - {{ formatDate(c.endDate) }}</td>
+                <td>{{ formatCurrency(c.monthlyRent) }}</td>
+                <td>
+                  <span class="status-badge" [class]="getStatusClass(c.status)">
+                    {{ getStatusLabel(c.status) }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+}

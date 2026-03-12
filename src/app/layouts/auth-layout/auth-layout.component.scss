@@ -1,0 +1,72 @@
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  &__brand {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    color: white;
+
+    @media (max-width: 768px) {
+      padding: 1.5rem 1rem;
+      min-height: auto;
+    }
+
+    .brand-container {
+      text-align: center;
+    }
+
+    .brand-title {
+      font-size: 3rem;
+      font-weight: 700;
+      margin: 0;
+      margin-bottom: 0.5rem;
+
+      @media (max-width: 768px) {
+        font-size: 2rem;
+        margin-bottom: 0.25rem;
+      }
+    }
+
+    .brand-subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin: 0;
+
+      @media (max-width: 768px) {
+        font-size: 0.95rem;
+      }
+    }
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: #f8f9fa;
+
+    @media (max-width: 768px) {
+      padding: 1.5rem 1rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 480px) {
+      padding: 1rem 0.75rem;
+    }
+
+    .content-container {
+      width: 100%;
+      max-width: 450px;
+    }
+  }
+}

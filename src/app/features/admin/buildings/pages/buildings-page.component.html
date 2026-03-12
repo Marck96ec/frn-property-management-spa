@@ -1,0 +1,54 @@
+<div class="page">
+  <header class="page-header">
+    <h1 class="page-header__title">🏢 Edificios</h1>
+    <p class="page-header__subtitle">Gestión de edificios administrados</p>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-card__icon">🏢</span>
+      <span class="stat-card__value">{{ buildings.length }}</span>
+      <span class="stat-card__label">Edificios</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__icon">🏠</span>
+      <span class="stat-card__value">104</span>
+      <span class="stat-card__label">Unidades totales</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__icon">✅</span>
+      <span class="stat-card__value">94</span>
+      <span class="stat-card__label">Ocupadas</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card__title">Listado de Edificios</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Dirección</th>
+          <th>Pisos</th>
+          <th>Unidades</th>
+          <th>Ocupación</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (b of buildings; track b.id) {
+          <tr>
+            <td><strong>{{ b.name }}</strong></td>
+            <td>{{ b.address }}</td>
+            <td>{{ b.totalFloors }}</td>
+            <td>{{ b.occupancy }} / {{ b.totalUnits }}</td>
+            <td>
+              <span class="status-badge" [class]="getOccupancyPercent(b) === 100 ? 'status-badge--active' : 'status-badge--available'">
+                {{ getOccupancyPercent(b) }}%
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

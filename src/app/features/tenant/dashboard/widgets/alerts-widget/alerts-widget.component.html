@@ -1,0 +1,8 @@
+<section class="alerts-stack">
+  @for (alert of alerts(); track $index) {
+    <div class="alert-banner" [class]="getAlertClass(alert.type)">
+      <span class="alert-banner__icon">{{ getAlertIcon(alert.type) }}</span>
+      <span class="alert-banner__message">{{ alert.message }}</span>
+    </div>
+  }
+</section>

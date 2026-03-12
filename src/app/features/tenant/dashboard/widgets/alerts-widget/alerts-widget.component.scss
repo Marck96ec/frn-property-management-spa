@@ -1,0 +1,65 @@
+@use 'styles/variables' as *;
+
+.alerts-stack {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.alert-banner {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  border-radius: $border-radius-xl;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  line-height: 1.4;
+  animation: slideDown 0.35s ease-out;
+
+  @media (max-width: $breakpoint-sm) {
+    padding: $spacing-sm $spacing-md;
+    gap: $spacing-sm;
+    font-size: $font-size-xs;
+  }
+}
+
+.alert-banner__icon {
+  font-size: $font-size-lg;
+  flex-shrink: 0;
+}
+
+.alert-banner__message {
+  flex: 1;
+  min-width: 0;
+}
+
+// Type variants
+.alert-banner--info {
+  background: rgba($color-info, 0.08);
+  color: darken($color-info, 18%);
+  border: 1px solid rgba($color-info, 0.2);
+}
+
+.alert-banner--warning {
+  background: rgba($color-warning, 0.08);
+  color: $color-warning-dark;
+  border: 1px solid rgba($color-warning, 0.2);
+}
+
+.alert-banner--error {
+  background: rgba($color-danger, 0.08);
+  color: $color-danger-dark;
+  border: 1px solid rgba($color-danger, 0.2);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

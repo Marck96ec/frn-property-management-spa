@@ -1,0 +1,32 @@
+<div class="hero-card" [class.hero-card--success]="isUpToDate()">
+  <div class="hero-card__content">
+    <span class="hero-card__label">Saldo pendiente</span>
+    <div class="hero-card__amount">{{ formatCurrency(pendingAmount()) }}</div>
+    @if (isUpToDate()) {
+      <div class="hero-card__badge">
+        <span class="hero-card__badge-dot"></span>
+        Estás al día — ¡felicidades!
+      </div>
+    } @else {
+      @if (nextPayment(); as payment) {
+        <div class="hero-card__meta">Vence el {{ formatDate(payment.dueDate) }}</div>
+      }
+    }
+  </div>
+
+  <div class="hero-card__footer">
+    @if (isUpToDate()) {
+      <a routerLink="/tenant/account-status" class="hero-card__action hero-card__action--light">
+        Ver historial
+        <span class="hero-card__action-arrow">→</span>
+      </a>
+    } @else {
+      <a routerLink="/tenant/account-status" class="hero-card__action">
+        Ver estado de cuenta
+        <span class="hero-card__action-arrow">→</span>
+      </a>
+    }
+  </div>
+
+  <div class="hero-card__decoration"></div>
+</div>

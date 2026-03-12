@@ -1,0 +1,48 @@
+@use 'styles/variables' as *;
+
+// Shared layout mixin for tenant and admin layouts
+@mixin base-layout {
+  .layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .layout__main {
+    flex: 1;
+    margin-left: $sidebar-width;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: margin-left $transition-normal;
+
+    &.sidebar-collapsed {
+      margin-left: $sidebar-collapsed-width;
+    }
+  }
+
+  .layout__content {
+    flex: 1;
+    padding: $spacing-xl;
+    background: $bg-body;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    .layout__main {
+      margin-left: 0;
+
+      &.sidebar-collapsed {
+        margin-left: 0;
+      }
+    }
+
+    .layout__content {
+      padding: $spacing-md;
+    }
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    .layout__content {
+      padding: $spacing-sm;
+    }
+  }
+}

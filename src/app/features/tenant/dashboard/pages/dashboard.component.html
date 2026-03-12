@@ -1,0 +1,78 @@
+@if (isLoading()) {
+  <div class="loading-state">
+    <div class="loading-spinner"></div>
+    <p>Preparando tu espacio...</p>
+  </div>
+} @else {
+  @if (dashboard(); as data) {
+    <div class="dashboard">
+
+      <!-- Alertas tipo banner -->
+      @if (data.alerts.length > 0) {
+        <app-alerts-widget [alerts]="data.alerts" />
+      }
+
+      <!-- Header humano con avatar y saludo -->
+      <header class="dashboard-hero">
+        <div class="dashboard-hero__greeting">
+          <div class="dashboard-hero__avatar">
+            @if (data.tenant.profileImageUrl) {
+              <img [src]="data.tenant.profileImageUrl" [alt]="data.tenant.firstName" />
+            } @else {
+              <span>{{ getInitials(data.tenant) }}</span>
+            }
+          </div>
+          <div class="dashboard-hero__text">
+            <h1 class="dashboard-hero__title">{{ getGreeting() }}, {{ data.tenant.firstName }}</h1>
+            <p class="dashboard-hero__subtitle">
+              <span class="dashboard-hero__location-icon">🏠</span>
+              {{ data.apartment.unitNumber }} · {{ data.apartment.buildingName }}
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero card: Saldo pendiente -->
+      <app-pending-balance-widget
+        [pendingAmount]="data.pendingAmount"
+        [nextPayment]="data.nextPayment"
+        [contract]="data.contract"
+      />
+
+      <!-- Mini cards de métricas -->
+      <div class="metrics-grid">
+        <app-tenant-score-widget [score]="data.score" />
+
+        @if (data.nextPayment) {
+          <app-next-payment-widget [payment]="data.nextPayment" />
+        }
+
+        @if (data.parkingInfo) {
+          <app-parking-widget [parkingInfo]="data.parkingInfo" />
+        }
+      </div>
+
+      <!-- Acciones rápidas -->
+      <app-quick-actions-widget />
+
+      <!-- Actividad reciente -->
+      <app-recent-timeline-widget [events]="data.recentEvents" />
+
+      <!-- Próximos eventos -->
+      @if (data.upcomingEvents.length > 0) {
+        <app-upcoming-events-widget [events]="data.upcomingEvents" />
+      }
+
+      <!-- Mi Hogar -->
+      <app-home-tips-widget />
+
+    </div>
+  } @else {
+    <div class="error-state">
+      <span class="error-state__icon">😞</span>
+      <p>No se pudo cargar la información</p>
+      <button class="error-state__retry" (click)="retryLoad()">Reintentar</button>
+    </div>
+  }
+}
+

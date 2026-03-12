@@ -1,0 +1,9 @@
+<a routerLink="/tenant/profile" class="metric-card" [class]="levelClass()">
+  <div class="metric-card__icon-ring">
+    <span class="metric-card__value">{{ score().score }}</span>
+  </div>
+  <div class="metric-card__info">
+    <span class="metric-card__label">Tu Score</span>
+    <span class="metric-card__detail">{{ levelLabel() }}</span>
+  </div>
+</a>

@@ -1,0 +1,7 @@
+export enum TenantScoreLevel {
+  EXCELLENT = 'EXCELLENT',
+  GOOD = 'GOOD',
+  FAIR = 'FAIR',
+  UNDER_OBSERVATION = 'UNDER_OBSERVATION',
+  AT_RISK = 'AT_RISK'
+}

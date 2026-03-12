@@ -1,0 +1,20 @@
+<section class="home-tips">
+  <div class="section-header">
+    <h2 class="section-title">🏠 Mi Hogar</h2>
+    <a routerLink="/tenant/home-assistant" class="section-link">Ver todo →</a>
+  </div>
+
+  @if (guides().length > 0) {
+    <div class="tips-scroll">
+      @for (guide of guides(); track guide.id) {
+        <a [routerLink]="['/tenant/home-assistant']" class="tip-card">
+          <span class="tip-card__icon" [style.background]="getCategoryBackground(guide.category)">
+            {{ getCategoryIcon(guide.category) }}
+          </span>
+          <span class="tip-card__title">{{ guide.title }}</span>
+          <span class="tip-card__desc">{{ guide.description }}</span>
+        </a>
+      }
+    </div>
+  }
+</section>

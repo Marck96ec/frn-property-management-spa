@@ -1,0 +1,54 @@
+@if (isLoading()) {
+  <div class="loading-state">
+    <span class="loading-state__icon">⏳</span>
+    <p>Cargando historial...</p>
+  </div>
+} @else {
+  <div class="page">
+    <header class="page-header">
+      <h1 class="page-header__title">📅 Historial y Eventos</h1>
+      <p class="page-header__subtitle">Cronología de actividades y próximos eventos</p>
+    </header>
+
+    @if (upcomingEvents().length > 0) {
+      <div class="card">
+        <h2 class="card__title">📌 Próximos Eventos</h2>
+        <div class="timeline-list">
+          @for (event of upcomingEvents(); track event.id) {
+            <div class="timeline-item timeline-item--upcoming">
+              <span class="timeline-item__icon">{{ getEventIcon(event.eventType) }}</span>
+              <div class="timeline-item__content">
+                <h4 class="timeline-item__title">{{ event.title }}</h4>
+                <p class="timeline-item__desc">{{ event.description }}</p>
+                <span class="timeline-item__date">{{ formatDate(event.eventDate) }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    @if (recentEvents().length > 0) {
+      <div class="card">
+        <h2 class="card__title">🕐 Actividad Reciente</h2>
+        <div class="timeline-list">
+          @for (event of recentEvents(); track event.id) {
+            <div class="timeline-item">
+              <span class="timeline-item__icon">{{ getEventIcon(event.eventType) }}</span>
+              <div class="timeline-item__content">
+                <h4 class="timeline-item__title">{{ event.title }}</h4>
+                <p class="timeline-item__desc">{{ event.description }}</p>
+                <span class="timeline-item__date">{{ formatDate(event.eventDate) }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    } @else {
+      <div class="empty-state">
+        <span class="empty-state__icon">📅</span>
+        <p>No hay eventos registrados</p>
+      </div>
+    }
+  </div>
+}

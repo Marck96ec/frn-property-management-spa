@@ -1,0 +1,58 @@
+<div class="page">
+  <header class="page-header">
+    <h1 class="page-header__title">🏠 Departamentos</h1>
+    <p class="page-header__subtitle">Gestión de unidades habitacionales</p>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-card__icon">🏠</span>
+      <span class="stat-card__value">{{ apartments.length }}</span>
+      <span class="stat-card__label">Mostrando</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__icon">✅</span>
+      <span class="stat-card__value">3</span>
+      <span class="stat-card__label">Ocupados</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__icon">🔓</span>
+      <span class="stat-card__value">1</span>
+      <span class="stat-card__label">Disponibles</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card__title">Listado de Departamentos</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Unidad</th>
+          <th>Edificio</th>
+          <th>Piso</th>
+          <th>Hab.</th>
+          <th>m²</th>
+          <th>Renta</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (a of apartments; track a.id) {
+          <tr>
+            <td><strong>{{ a.unit }}</strong></td>
+            <td>{{ a.building }}</td>
+            <td>{{ a.floor }}</td>
+            <td>{{ a.bedrooms }}D / {{ a.bathrooms }}B</td>
+            <td>{{ a.sqm }}</td>
+            <td>{{ formatCurrency(a.rent) }}</td>
+            <td>
+              <span class="status-badge" [class]="getStatusClass(a.status)">
+                {{ getStatusLabel(a.status) }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

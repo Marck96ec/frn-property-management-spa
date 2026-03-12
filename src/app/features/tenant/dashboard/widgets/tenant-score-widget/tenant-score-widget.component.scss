@@ -1,0 +1,96 @@
+@use 'styles/variables' as *;
+
+.metric-card {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  background: $bg-card;
+  border-radius: $border-radius-xl;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  text-decoration: none;
+  transition: all $transition-fast;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: $shadow-elevated;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    padding: $spacing-md;
+    gap: $spacing-sm;
+  }
+}
+
+.metric-card__icon-ring {
+  width: 48px;
+  height: 48px;
+  border-radius: $border-radius-full;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 3px solid currentColor;
+
+  @media (max-width: $breakpoint-sm) {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+.metric-card__value {
+  font-size: $font-size-lg;
+  font-weight: 800;
+  line-height: 1;
+
+  @media (max-width: $breakpoint-sm) {
+    font-size: $font-size-md;
+  }
+}
+
+.metric-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.metric-card__label {
+  font-size: $font-size-xs;
+  color: $text-secondary;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.metric-card__detail {
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: $text-primary;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Score level colors
+.score--excellent {
+  .metric-card__icon-ring { border-color: $color-score-excellent; color: $color-score-excellent; }
+  .metric-card__value { color: $color-score-excellent; }
+}
+.score--good {
+  .metric-card__icon-ring { border-color: $color-score-good; color: $color-score-good; }
+  .metric-card__value { color: $color-score-good; }
+}
+.score--fair {
+  .metric-card__icon-ring { border-color: $color-score-fair; color: $color-score-fair; }
+  .metric-card__value { color: $color-score-fair; }
+}
+.score--observation {
+  .metric-card__icon-ring { border-color: $color-score-observation; color: $color-score-observation; }
+  .metric-card__value { color: $color-score-observation; }
+}
+.score--risk {
+  .metric-card__icon-ring { border-color: $color-score-risk; color: $color-score-risk; }
+  .metric-card__value { color: $color-score-risk; }
+}

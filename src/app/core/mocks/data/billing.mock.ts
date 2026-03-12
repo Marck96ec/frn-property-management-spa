@@ -1,0 +1,71 @@
+import { Payment } from '@domain/entities/payment.model';
+import { PaymentStatus } from '@domain/enums/payment-status.enum';
+
+export const MOCK_PENDING_PAYMENTS: Payment[] = [
+  {
+    id: 'pay-013',
+    contractId: 'contract-001',
+    tenantId: 'tenant-001',
+    amount: 650000,
+    dueDate: new Date('2026-04-05'),
+    status: PaymentStatus.PENDING,
+    createdAt: new Date('2026-03-01'),
+    updatedAt: new Date('2026-03-01'),
+  },
+];
+
+export const MOCK_PAYMENT_HISTORY: Payment[] = [
+  {
+    id: 'pay-012',
+    contractId: 'contract-001',
+    tenantId: 'tenant-001',
+    amount: 650000,
+    dueDate: new Date('2026-03-05'),
+    paidDate: new Date('2026-03-04'),
+    status: PaymentStatus.PAID,
+    paymentMethod: 'TRANSFER',
+    transactionId: 'TRX-2026-0304-001',
+    createdAt: new Date('2026-02-01'),
+    updatedAt: new Date('2026-03-04'),
+  },
+  {
+    id: 'pay-011',
+    contractId: 'contract-001',
+    tenantId: 'tenant-001',
+    amount: 650000,
+    dueDate: new Date('2026-02-05'),
+    paidDate: new Date('2026-02-05'),
+    status: PaymentStatus.PAID,
+    paymentMethod: 'TRANSFER',
+    transactionId: 'TRX-2026-0205-001',
+    createdAt: new Date('2026-01-01'),
+    updatedAt: new Date('2026-02-05'),
+  },
+  {
+    id: 'pay-010',
+    contractId: 'contract-001',
+    tenantId: 'tenant-001',
+    amount: 650000,
+    dueDate: new Date('2026-01-05'),
+    paidDate: new Date('2026-01-03'),
+    status: PaymentStatus.PAID,
+    paymentMethod: 'TRANSFER',
+    transactionId: 'TRX-2026-0103-001',
+    createdAt: new Date('2025-12-01'),
+    updatedAt: new Date('2026-01-03'),
+  },
+  {
+    id: 'pay-009',
+    contractId: 'contract-001',
+    tenantId: 'tenant-001',
+    amount: 650000,
+    dueDate: new Date('2025-12-05'),
+    paidDate: new Date('2025-12-08'),
+    status: PaymentStatus.PAID,
+    paymentMethod: 'CARD',
+    transactionId: 'TRX-2025-1208-001',
+    notes: 'Pago con 3 días de retraso',
+    createdAt: new Date('2025-11-01'),
+    updatedAt: new Date('2025-12-08'),
+  },
+];

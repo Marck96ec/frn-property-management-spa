@@ -1,0 +1,60 @@
+@use 'app/features/tenant/shared/styles/tenant-page';
+@use 'styles/variables' as *;
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.timeline-item {
+  display: flex;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  border-radius: $border-radius;
+  border-left: 3px solid $border-color;
+  transition: background $transition-fast;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.02);
+  }
+
+  &--upcoming {
+    border-left-color: $color-primary;
+    background: rgba($color-primary, 0.03);
+  }
+
+  &__icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: $font-size-md;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0 0 $spacing-xs 0;
+  }
+
+  &__desc {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    margin: 0 0 $spacing-xs 0;
+    word-wrap: break-word;
+  }
+
+  &__date {
+    font-size: $font-size-xs;
+    color: $text-light;
+  }
+
+  @media (max-width: 480px) {
+    padding: $spacing-sm;
+    gap: $spacing-sm;
+  }
+}

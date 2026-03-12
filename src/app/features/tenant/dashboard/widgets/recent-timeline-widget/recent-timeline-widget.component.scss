@@ -1,0 +1,98 @@
+@use 'styles/variables' as *;
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-lg;
+}
+
+.section-title {
+  font-size: $font-size-lg;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.section-link {
+  font-size: $font-size-xs;
+  color: $color-primary;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    color: $color-primary-dark;
+  }
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.timeline-card {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  background: $bg-card;
+  border-radius: $border-radius-xl;
+  box-shadow: $shadow-card;
+  transition: all $transition-fast;
+
+  &:hover {
+    box-shadow: $shadow-elevated;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    padding: $spacing-sm $spacing-md;
+    gap: $spacing-sm;
+  }
+}
+
+.timeline-card__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: $border-radius;
+  background: $bg-surface;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-md;
+  flex-shrink: 0;
+}
+
+.timeline-card__body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  min-width: 0;
+}
+
+.timeline-card__title {
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: $text-primary;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.timeline-card__date {
+  font-size: $font-size-xs;
+  color: $text-light;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.empty-state {
+  padding: $spacing-xl;
+  text-align: center;
+  color: $text-light;
+  background: $bg-card;
+  border-radius: $border-radius-xl;
+  font-size: $font-size-sm;
+}

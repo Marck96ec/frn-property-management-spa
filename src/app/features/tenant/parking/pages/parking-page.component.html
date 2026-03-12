@@ -1,0 +1,55 @@
+@if (isLoading()) {
+  <div class="loading-state">
+    <span class="loading-state__icon">⏳</span>
+    <p>Cargando información de parqueadero...</p>
+  </div>
+} @else {
+  <div class="page">
+    <header class="page-header">
+      <h1 class="page-header__title">🚗 Mi Parqueadero</h1>
+      <p class="page-header__subtitle">Información de estacionamiento y visitas</p>
+    </header>
+
+    @if (summary(); as data) {
+      @if (data.fixedParking) {
+        <div class="card">
+          <h2 class="card__title">Estacionamiento Asignado</h2>
+          <div class="parking-spot-highlight">
+            <span class="parking-spot-number">{{ data.fixedParking.spotNumber }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Piso</span>
+            <span class="info-value">{{ data.fixedParking.floor }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Sección</span>
+            <span class="info-value">{{ data.fixedParking.section }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Tipo</span>
+            <span class="info-value">{{ data.fixedParking.type === 'FIXED' ? 'Fijo' : data.fixedParking.type }}</span>
+          </div>
+        </div>
+      }
+
+      <div class="card">
+        <h2 class="card__title">Estacionamiento de Visitas</h2>
+        <div class="visitor-summary">
+          <div class="visitor-stat">
+            <span class="visitor-stat__value">{{ data.visitorParkingAvailable }}</span>
+            <span class="visitor-stat__label">Disponibles</span>
+          </div>
+          <div class="visitor-stat">
+            <span class="visitor-stat__value">{{ data.visitorParkingTotal }}</span>
+            <span class="visitor-stat__label">Total</span>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="empty-state">
+        <span class="empty-state__icon">🚗</span>
+        <p>No hay información de estacionamiento disponible</p>
+      </div>
+    }
+  </div>
+}

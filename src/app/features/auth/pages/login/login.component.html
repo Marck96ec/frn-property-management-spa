@@ -1,0 +1,66 @@
+<div class="login-card">
+  <h2 class="login-card__title">Iniciar Sesión</h2>
+  <p class="login-card__subtitle">Accede a tu cuenta</p>
+
+  <form class="login-form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="email" class="form-label">Correo Electrónico</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        class="form-input"
+        [(ngModel)]="credentials.email"
+        placeholder="tu@correo.com"
+        required
+        [disabled]="isLoading()"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="password" class="form-label">Contraseña</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        class="form-input"
+        [(ngModel)]="credentials.password"
+        placeholder="••••••••"
+        required
+        [disabled]="isLoading()"
+      />
+    </div>
+
+    <div class="form-options">
+      <label class="checkbox-label">
+        <input
+          type="checkbox"
+          name="rememberMe"
+          [(ngModel)]="credentials.rememberMe"
+          [disabled]="isLoading()"
+        />
+        <span>Recordarme</span>
+      </label>
+
+      <a
+        class="forgot-link"
+        (click)="goToForgotPassword()"
+        [class.disabled]="isLoading()"
+      >
+        ¿Olvidaste tu contraseña?
+      </a>
+    </div>
+
+    <button
+      type="submit"
+      class="btn-submit"
+      [disabled]="isLoading()"
+    >
+      @if (isLoading()) {
+        <span>Iniciando sesión...</span>
+      } @else {
+        <span>Iniciar Sesión</span>
+      }
+    </button>
+  </form>
+</div>

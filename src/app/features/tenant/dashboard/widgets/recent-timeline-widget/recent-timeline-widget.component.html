@@ -1,0 +1,24 @@
+<section class="timeline-section">
+  <div class="section-header">
+    <h2 class="section-title">Actividad Reciente</h2>
+    <a routerLink="/tenant/timeline" class="section-link">Ver todo →</a>
+  </div>
+
+  @if (events().length > 0) {
+    <div class="timeline-list">
+      @for (event of events(); track event.id) {
+        <div class="timeline-card">
+          <span class="timeline-card__icon">{{ getEventIcon(event.eventType) }}</span>
+          <div class="timeline-card__body">
+            <span class="timeline-card__title">{{ event.title }}</span>
+            <span class="timeline-card__date">{{ getRelativeDate(event.eventDate) }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>No hay eventos recientes</p>
+    </div>
+  }
+</section>

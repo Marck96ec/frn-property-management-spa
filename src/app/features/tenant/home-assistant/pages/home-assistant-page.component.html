@@ -1,0 +1,66 @@
+@if (isLoading()) {
+  <div class="loading-state">
+    <span class="loading-state__icon">⏳</span>
+    <p>Cargando guías...</p>
+  </div>
+} @else {
+  <div class="page">
+    <header class="page-header">
+      <h1 class="page-header__title">💡 Asistente del Hogar</h1>
+      <p class="page-header__subtitle">Guías útiles para tu departamento</p>
+    </header>
+
+    @if (selectedGuide(); as guide) {
+      <div class="card">
+        <button class="btn btn--outline" (click)="clearSelection()">← Volver a guías</button>
+        <div class="guide-detail">
+          <h2 class="guide-detail__title">
+            {{ getCategoryIcon(guide.category) }} {{ guide.title }}
+          </h2>
+          <span class="meta-tag">{{ getCategoryLabel(guide.category) }}</span>
+          <p class="guide-detail__desc">{{ guide.description }}</p>
+
+          @if (guide.steps && guide.steps.length > 0) {
+            <div class="steps-list">
+              @for (step of guide.steps; track step.stepNumber) {
+                <div class="step">
+                  <span class="step__number">{{ step.stepNumber }}</span>
+                  <div class="step__content">
+                    <h4 class="step__title">{{ step.title }}</h4>
+                    <p class="step__desc">{{ step.description }}</p>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          @if (guide.tags.length > 0) {
+            <div class="tags">
+              @for (tag of guide.tags; track tag) {
+                <span class="tag">{{ tag }}</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    } @else {
+      @if (guides().length > 0) {
+        <div class="cards-grid">
+          @for (guide of guides(); track guide.id) {
+            <div class="card guide-card" (click)="selectGuide(guide)">
+              <span class="guide-card__icon">{{ getCategoryIcon(guide.category) }}</span>
+              <h3 class="guide-card__title">{{ guide.title }}</h3>
+              <p class="guide-card__desc">{{ guide.description }}</p>
+              <span class="meta-tag">{{ getCategoryLabel(guide.category) }}</span>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <span class="empty-state__icon">💡</span>
+          <p>No hay guías disponibles</p>
+        </div>
+      }
+    }
+  </div>
+}

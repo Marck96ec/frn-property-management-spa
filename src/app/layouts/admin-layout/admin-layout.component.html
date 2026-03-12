@@ -1,0 +1,23 @@
+<div class="layout">
+  <app-sidebar
+    [menuItems]="menuItems"
+    brandTitle="PropTech Admin"
+    [isCollapsed]="isSidebarCollapsed()"
+    [isMobileOpen]="isMobileSidebarOpen()"
+    (toggleRequested)="toggleSidebar()"
+    (mobileCloseRequested)="closeMobileSidebar()"
+  />
+
+  <div class="layout__main" [class.sidebar-collapsed]="isSidebarCollapsed()">
+    <app-topbar
+      [user]="currentUser()"
+      roleLabel="Administrador"
+      (sidebarToggleRequested)="openMobileSidebar()"
+      (logoutRequested)="logout()"
+    />
+
+    <main class="layout__content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

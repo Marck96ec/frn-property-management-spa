@@ -1,0 +1,54 @@
+<div class="page">
+  <header class="page-header">
+    <h1 class="page-header__title">💰 Pagos</h1>
+    <p class="page-header__subtitle">Control de pagos y cobranzas</p>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-card__icon">⏳</span>
+      <span class="stat-card__value">{{ formatCurrency(totalPending) }}</span>
+      <span class="stat-card__label">Pendiente</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__icon">✅</span>
+      <span class="stat-card__value">{{ formatCurrency(totalCollected) }}</span>
+      <span class="stat-card__label">Recaudado</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__icon">⚠️</span>
+      <span class="stat-card__value">1</span>
+      <span class="stat-card__label">Vencidos</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card__title">Detalle de Pagos</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Arrendatario</th>
+          <th>Unidad</th>
+          <th>Monto</th>
+          <th>Vencimiento</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of payments; track p.id) {
+          <tr>
+            <td><strong>{{ p.tenant }}</strong></td>
+            <td>{{ p.unit }}</td>
+            <td>{{ formatCurrency(p.amount) }}</td>
+            <td>{{ formatDate(p.dueDate) }}</td>
+            <td>
+              <span class="status-badge" [class]="getStatusClass(p.status)">
+                {{ getStatusLabel(p.status) }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

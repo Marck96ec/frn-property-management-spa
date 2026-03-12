@@ -1,0 +1,9 @@
+<a routerLink="/tenant/account-status" class="metric-card">
+  <div class="metric-card__icon">
+    📅
+  </div>
+  <div class="metric-card__info">
+    <span class="metric-card__label">Próximo pago</span>
+    <span class="metric-card__detail">{{ formatShortDate(payment().dueDate) }}</span>
+  </div>
+</a>

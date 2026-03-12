@@ -1,0 +1,56 @@
+<div class="page">
+  <header class="page-header">
+    <h1 class="page-header__title">📄 Contratos</h1>
+    <p class="page-header__subtitle">Administración de contratos de arriendo</p>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-card__icon">📄</span>
+      <span class="stat-card__value">{{ contracts.length }}</span>
+      <span class="stat-card__label">Total contratos</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__icon">✅</span>
+      <span class="stat-card__value">2</span>
+      <span class="stat-card__label">Activos</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__icon">🔄</span>
+      <span class="stat-card__value">1</span>
+      <span class="stat-card__label">Por renovar</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card__title">Listado de Contratos</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Arrendatario</th>
+          <th>Unidad</th>
+          <th>Inicio</th>
+          <th>Término</th>
+          <th>Renta</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of contracts; track c.id) {
+          <tr>
+            <td><strong>{{ c.tenant }}</strong></td>
+            <td>{{ c.unit }}</td>
+            <td>{{ formatDate(c.start) }}</td>
+            <td>{{ formatDate(c.end) }}</td>
+            <td>{{ formatCurrency(c.rent) }}</td>
+            <td>
+              <span class="status-badge" [class]="getStatusClass(c.status)">
+                {{ getStatusLabel(c.status) }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

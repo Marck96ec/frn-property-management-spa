@@ -1,0 +1,81 @@
+@if (isLoading()) {
+  <div class="loading-state">
+    <span class="loading-state__icon">⏳</span>
+    <p>Cargando estado de cuenta...</p>
+  </div>
+} @else {
+  <div class="page">
+    <header class="page-header">
+      <h1 class="page-header__title">💰 Estado de Cuenta</h1>
+      <p class="page-header__subtitle">Resumen de pagos y saldo pendiente</p>
+    </header>
+
+    <div class="card highlight-card">
+      <h2 class="card__title">Saldo Pendiente Total</h2>
+      <p class="total-amount">{{ formatCurrency(totalPending()) }}</p>
+    </div>
+
+    @if (pendingPayments().length > 0) {
+      <div class="card">
+        <h2 class="card__title">Pagos Pendientes</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Vencimiento</th>
+              <th>Monto</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of pendingPayments(); track p.id) {
+              <tr>
+                <td>{{ formatDate(p.dueDate) }}</td>
+                <td>{{ formatCurrency(p.amount) }}</td>
+                <td>
+                  <span class="status-badge" [class]="getStatusClass(p.status)">
+                    {{ getStatusLabel(p.status) }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    @if (paymentHistory().length > 0) {
+      <div class="card">
+        <h2 class="card__title">Historial de Pagos</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Fecha pago</th>
+              <th>Monto</th>
+              <th>Método</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of paymentHistory(); track p.id) {
+              <tr>
+                <td>{{ p.paidDate ? formatDate(p.paidDate) : '—' }}</td>
+                <td>{{ formatCurrency(p.amount) }}</td>
+                <td>{{ p.paymentMethod ?? '—' }}</td>
+                <td>
+                  <span class="status-badge" [class]="getStatusClass(p.status)">
+                    {{ getStatusLabel(p.status) }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state">
+        <span class="empty-state__icon">📋</span>
+        <p>Aún no hay historial de pagos</p>
+      </div>
+    }
+  </div>
+}

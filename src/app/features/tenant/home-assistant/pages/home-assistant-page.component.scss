@@ -1,0 +1,120 @@
+@use 'app/features/tenant/shared/styles/tenant-page';
+@use 'styles/variables' as *;
+
+.guide-card {
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    box-shadow: $shadow-elevated;
+    transform: translateY(-2px);
+  }
+
+  &__icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: $spacing-md;
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0 0 $spacing-sm 0;
+  }
+
+  &__desc {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    margin: 0 0 $spacing-md 0;
+  }
+}
+
+.guide-detail {
+  margin-top: $spacing-xl;
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    color: $text-primary;
+    margin: 0 0 $spacing-md 0;
+  }
+
+  &__desc {
+    font-size: $font-size-md;
+    color: $text-secondary;
+    margin: $spacing-lg 0;
+    line-height: 1.6;
+  }
+}
+
+.meta-tag {
+  display: inline-block;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-xs;
+  font-weight: 500;
+  background: rgba($color-info, 0.1);
+  color: darken($color-info, 15%);
+}
+
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  margin: $spacing-xl 0;
+}
+
+.step {
+  display: flex;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  border-radius: $border-radius;
+  background: $bg-body;
+
+  &__number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: $color-primary;
+    color: #fff;
+    font-weight: 700;
+    font-size: $font-size-sm;
+    flex-shrink: 0;
+  }
+
+  &__content {
+    flex: 1;
+  }
+
+  &__title {
+    font-size: $font-size-md;
+    font-weight: 600;
+    margin: 0 0 $spacing-xs 0;
+  }
+
+  &__desc {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+.tags {
+  display: flex;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+  margin-top: $spacing-lg;
+}
+
+.tag {
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-xs;
+  background: $bg-body;
+  color: $text-secondary;
+}
